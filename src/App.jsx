@@ -18,29 +18,45 @@ function withAccentDot(text) {
   )
 }
 
+const HOLD_MS = 5000 // how long the full name stays before it is erased
+
 export default function App() {
   const [count, setCount] = useState(reduceMotion ? NAME.length : 0)
+  const [deleting, setDeleting] = useState(false)
+  const [typedOnce, setTypedOnce] = useState(reduceMotion)
   const done = count === NAME.length
 
   useEffect(() => {
-    if (done) return
-    // short pause before typing starts, then a steady, slightly human rhythm
-    const delay = count === 0 ? 600 : 75 + Math.random() * 35
-    const id = setTimeout(() => setCount((c) => c + 1), delay)
+    if (reduceMotion) return
+    let id
+    if (!deleting && !done) {
+      // short pause before typing starts, then a steady, slightly human rhythm
+      const delay = count === 0 ? 600 : 75 + Math.random() * 35
+      id = setTimeout(() => setCount((c) => c + 1), delay)
+    } else if (!deleting && done) {
+      setTypedOnce(true)
+      id = setTimeout(() => setDeleting(true), HOLD_MS)
+    } else if (count > 0) {
+      // erase faster than typing, like holding backspace
+      id = setTimeout(() => setCount((c) => c - 1), 40)
+    } else {
+      id = setTimeout(() => setDeleting(false), 300)
+    }
     return () => clearTimeout(id)
-  }, [count, done])
+  }, [count, deleting, done])
 
   return (
     <main className="coming-soon">
       <h1 aria-label="John Hero Sapio">
         <span aria-hidden="true">
           {withAccentDot(NAME.slice(0, count))}
-          <span className={done ? 'caret blink' : 'caret'} />
+          <span className={done && !deleting ? 'caret blink' : 'caret'} />
           {/* untyped letters stay invisible so the name never shifts */}
           <span className="ghost">{NAME.slice(count)}</span>
         </span>
       </h1>
-      <p className={done ? 'subtitle show' : 'subtitle'}>
+      {/* fades in after the first typing, then stays */}
+      <p className={typedOnce ? 'subtitle show' : 'subtitle'}>
         Portfolio under construction. Check back soon!
       </p>
     </main>
