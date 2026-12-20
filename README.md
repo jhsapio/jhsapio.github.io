@@ -2,13 +2,13 @@
 
 My personal portfolio: who I am, what I can do, and the projects I've built.
 
-**Live site:** https://jhsapio.github.io (coming soon)
+**Live site:** https://jhsapio.vercel.app
 
 ## Built with
 
 - [React](https://react.dev) + [Vite](https://vite.dev)
 - Plain CSS (blue-black theme, light/dark mode)
-- Hosted on GitHub Pages
+- Hosted on Vercel
 
 ## Run it locally
 
