@@ -64,18 +64,24 @@ body {
   }
 }
 
-/* text only screen readers hear (the typed copy is hidden from them) */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.subtitle {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.subtitle.show {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .caret.blink {
     animation: none;
+  }
+  .subtitle {
+    transition: none;
   }
 }
