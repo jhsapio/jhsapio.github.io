@@ -40,7 +40,9 @@ export default function App() {
           <span className="ghost">{NAME.slice(count)}</span>
         </span>
       </h1>
-      <p>Portfolio under construction. Check back soon!</p>
+      <p className={done ? 'subtitle show' : 'subtitle'}>
+        Portfolio under construction. Check back soon!
+      </p>
     </main>
   )
 }
