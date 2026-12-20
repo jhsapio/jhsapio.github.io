@@ -35,6 +35,7 @@ export default function App() {
       <h1 aria-label="John Hero Sapio">
         <span aria-hidden="true">
           {withAccentDot(NAME.slice(0, count))}
+          <span className={done ? 'caret blink' : 'caret'} />
           {/* untyped letters stay invisible so the name never shifts */}
           <span className="ghost">{NAME.slice(count)}</span>
         </span>

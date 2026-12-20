@@ -37,3 +37,35 @@ body {
 .ghost {
   visibility: hidden;
 }
+
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.85em;
+  margin-left: 0.04em;
+  margin-right: -0.11em; /* takes up no space, so letters don't move */
+  vertical-align: -0.04em;
+  border-radius: 2px;
+  background: #3b82f6;
+}
+
+.caret.blink {
+  animation: blink 1.1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret.blink {
+    animation: none;
+  }
+}
