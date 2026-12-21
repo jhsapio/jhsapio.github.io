@@ -4,6 +4,17 @@ import './Navbar.css'
 
 const sections = ['about', 'skills', 'projects', 'education', 'contact']
 
+let switchTimer
+
+// fade every color for a moment instead of flipping instantly
+function smoothThemeSwitch() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const root = document.documentElement
+  root.classList.add('theme-switching')
+  clearTimeout(switchTimer)
+  switchTimer = setTimeout(() => root.classList.remove('theme-switching'), 450)
+}
+
 export default function Navbar() {
   // index.html already applied the saved theme before the page painted
   const [theme, setTheme] = useState(
@@ -36,7 +47,10 @@ export default function Navbar() {
             className="icon-btn"
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Light mode' : 'Dark mode'}
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            onClick={() => {
+              smoothThemeSwitch()
+              setTheme(isDark ? 'light' : 'dark')
+            }}
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
           </button>
