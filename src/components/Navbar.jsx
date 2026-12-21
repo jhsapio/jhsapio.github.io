@@ -49,7 +49,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="brand" onClick={close}>
-          John Hero Sapio<span className="accent">.</span>
+          John Hero S. Sapio<span className="accent">.</span>
         </a>
         <nav
           id="nav-links"
