@@ -4,15 +4,37 @@
   box-sizing: border-box;
 }
 
+/* theme colors: dark is the default, light is switched on with
+   data-theme="light" on <html> */
+:root {
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  color-scheme: light;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: #0b1120;
-  color: #e2e8f0;
+  background: var(--bg);
+  color: var(--text);
 }
 
 .accent {
-  color: #3b82f6;
+  color: var(--accent);
 }
 
 .coming-soon {
@@ -30,7 +52,7 @@ body {
 
 .coming-soon p {
   margin: 0;
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 /* typing animation */
@@ -46,7 +68,7 @@ body {
   margin-right: -0.11em; /* takes up no space, so letters don't move */
   vertical-align: -0.04em;
   border-radius: 2px;
-  background: #3b82f6;
+  background: var(--accent);
 }
 
 .caret.blink {
