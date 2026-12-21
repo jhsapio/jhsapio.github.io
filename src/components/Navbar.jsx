@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MoonIcon, SunIcon } from './Icons.jsx'
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons.jsx'
 import './Navbar.css'
 
 const sections = ['about', 'skills', 'projects', 'education', 'contact']
@@ -28,15 +28,36 @@ export default function Navbar() {
 
   const isDark = theme === 'dark'
 
+  // mobile menu: closes on a link tap, on Escape, or when the screen gets wide
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const wide = window.matchMedia('(min-width: 721px)')
+    const onWide = (e) => e.matches && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+    }
+  }, [open])
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#top" className="brand">
+        <a href="#top" className="brand" onClick={close}>
           John Hero Sapio<span className="accent">.</span>
         </a>
-        <nav className="nav-links" aria-label="Main">
+        <nav
+          id="nav-links"
+          className={open ? 'nav-links open' : 'nav-links'}
+          aria-label="Main"
+        >
           {sections.map((s) => (
-            <a key={s} href={`#${s}`}>
+            <a key={s} href={`#${s}`} onClick={close}>
               {s[0].toUpperCase() + s.slice(1)}
             </a>
           ))}
@@ -53,6 +74,16 @@ export default function Navbar() {
             }}
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <button
+            type="button"
+            className="icon-btn menu-btn"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="nav-links"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </div>
