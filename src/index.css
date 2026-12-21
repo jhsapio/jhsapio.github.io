@@ -7,6 +7,7 @@
 /* theme colors: dark is the default, light is switched on with
    data-theme="light" on <html> */
 :root {
+  --nav-h: 64px; /* height of the sticky navbar */
   --bg: #0b1120;
   --surface: #111a2e;
   --border: #1e293b;
@@ -38,7 +39,7 @@ body {
 }
 
 .coming-soon {
-  min-height: 100vh;
+  min-height: calc(100vh - var(--nav-h));
   display: grid;
   place-content: center;
   text-align: center;

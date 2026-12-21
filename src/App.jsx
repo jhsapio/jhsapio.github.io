@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Navbar from './components/Navbar.jsx'
 
 const NAME = 'John Hero Sapio.'
 
@@ -44,19 +45,22 @@ export default function App() {
   }, [count, deleting, done])
 
   return (
-    <main className="coming-soon">
-      <h1 aria-label="John Hero Sapio">
-        <span aria-hidden="true">
-          {withAccentDot(NAME.slice(0, count))}
-          <span className={done && !deleting ? 'caret blink' : 'caret'} />
-          {/* untyped letters stay invisible so the name never shifts */}
-          <span className="ghost">{NAME.slice(count)}</span>
-        </span>
-      </h1>
-      {/* fades in once the name is typed, fades out when it is erased */}
-      <p className={done && !deleting ? 'subtitle show' : 'subtitle'}>
-        Portfolio under construction. Check back soon!
-      </p>
-    </main>
+    <>
+      <Navbar />
+      <main className="coming-soon" id="top">
+        <h1 aria-label="John Hero Sapio">
+          <span aria-hidden="true">
+            {withAccentDot(NAME.slice(0, count))}
+            <span className={done && !deleting ? 'caret blink' : 'caret'} />
+            {/* untyped letters stay invisible so the name never shifts */}
+            <span className="ghost">{NAME.slice(count)}</span>
+          </span>
+        </h1>
+        {/* fades in once the name is typed, fades out when it is erased */}
+        <p className={done && !deleting ? 'subtitle show' : 'subtitle'}>
+          Portfolio under construction. Check back soon!
+        </p>
+      </main>
+    </>
   )
 }
