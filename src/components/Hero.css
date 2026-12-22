@@ -83,6 +83,21 @@
   color: var(--muted);
 }
 
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* the GitHub icon matches the buttons' height */
+.hero-buttons .icon-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
 /* phone / small tablet: photo on top, everything centered */
 @media (max-width: 820px) {
   .hero {
@@ -106,6 +121,10 @@
   .hero-text,
   .hero-tagline {
     margin-inline: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
   }
 }
 

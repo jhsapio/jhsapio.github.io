@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
 import photo from '../assets/profile.jpg'
+import { GitHubIcon } from './Icons.jsx'
 import './Hero.css'
 
 const NAME = profile.name + '.'
@@ -72,6 +73,26 @@ export default function Hero() {
             {profile.degree} · {profile.school}
           </p>
           <p className="hero-tagline">{profile.tagline}</p>
+          <div className="hero-buttons">
+            <a href="#projects" className="btn btn-primary">
+              View projects
+            </a>
+            <a href="#contact" className="btn">
+              Contact me
+            </a>
+            {profile.links.github && (
+              <a
+                href={profile.links.github}
+                className="icon-btn"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub"
+              >
+                <GitHubIcon />
+              </a>
+            )}
+          </div>
         </div>
         <div className="hero-photo">
           <img
