@@ -5,8 +5,33 @@
   padding: 3rem 0;
 }
 
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
 .hero-text {
   max-width: 40rem;
+}
+
+/* round photo with a blue ring and a soft glow */
+.hero-photo {
+  justify-self: center;
+}
+
+.hero-photo img {
+  display: block;
+  width: min(300px, 70vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 0 9px var(--accent),
+    0 20px 60px -10px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .badge {
@@ -56,6 +81,32 @@
   font-size: 1.1rem;
   line-height: 1.65;
   color: var(--muted);
+}
+
+/* phone / small tablet: photo on top, everything centered */
+@media (max-width: 820px) {
+  .hero {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    text-align: center;
+  }
+
+  .hero-photo {
+    order: -1;
+  }
+
+  .hero-photo img {
+    width: min(220px, 60vw);
+  }
+
+  .hero-text,
+  .hero-tagline {
+    margin-inline: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

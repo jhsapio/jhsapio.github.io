@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
+import photo from '../assets/profile.jpg'
 import './Hero.css'
 
 const NAME = profile.name + '.'
@@ -71,6 +72,15 @@ export default function Hero() {
             {profile.degree} · {profile.school}
           </p>
           <p className="hero-tagline">{profile.tagline}</p>
+        </div>
+        <div className="hero-photo">
+          <img
+            src={photo}
+            alt={`Photo of ${profile.name}`}
+            width="715"
+            height="715"
+            fetchPriority="high"
+          />
         </div>
       </div>
     </section>
