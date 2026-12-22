@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
+import { profile } from './data.js'
 
-const NAME = 'John Hero S. Sapio.'
+const NAME = profile.name + '.'
 
 // skip the animation for people who turned on "reduce motion"
 const reduceMotion = window.matchMedia(
@@ -48,7 +49,7 @@ export default function App() {
     <>
       <Navbar />
       <main className="coming-soon" id="top">
-        <h1 aria-label="John Hero S. Sapio">
+        <h1 aria-label={profile.name}>
           <span aria-hidden="true">
             {withAccentDot(NAME.slice(0, count))}
             <span className={done && !deleting ? 'caret blink' : 'caret'} />

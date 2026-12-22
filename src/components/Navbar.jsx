@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons.jsx'
+import { profile } from '../data.js'
 import './Navbar.css'
 
 const sections = ['about', 'skills', 'projects', 'education', 'contact']
@@ -49,7 +50,8 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="brand" onClick={close}>
-          John Hero S. Sapio<span className="accent">.</span>
+          {profile.name}
+          <span className="accent">.</span>
         </a>
         <nav
           id="nav-links"
