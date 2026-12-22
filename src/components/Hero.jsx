@@ -98,8 +98,8 @@ export default function Hero() {
           <img
             src={photo}
             alt={`Photo of ${profile.name}`}
-            width="715"
-            height="715"
+            width="600"
+            height="600"
             fetchPriority="high"
           />
         </div>
