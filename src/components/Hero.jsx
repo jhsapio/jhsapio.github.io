@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
 import photo from '../assets/profile.jpg'
-import { ChevronDownIcon, GitHubIcon, LinkedInIcon } from './Icons.jsx'
+import {
+  ChevronDownIcon,
+  FacebookIcon,
+  GitHubIcon,
+  LinkedInIcon
+} from './Icons.jsx'
 import './Hero.css'
 
 const NAME = profile.name + '.'
@@ -26,7 +31,8 @@ function withAccentDot(text) {
 // social icons under the buttons; a link left '' in data.js is skipped
 const socials = [
   { key: 'github', label: 'GitHub', Icon: GitHubIcon },
-  { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon }
+  { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon },
+  { key: 'facebook', label: 'Facebook', Icon: FacebookIcon }
 ]
 
 // types the name, waits, erases it, and starts again

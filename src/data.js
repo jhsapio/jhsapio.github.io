@@ -10,6 +10,7 @@ export const profile = {
   openTo: 'Open to OJT / internship',
   links: {
     github: 'https://github.com/jhsapio',
-    linkedin: 'https://www.linkedin.com/in/john-hero-sapio-77aab0380'
+    linkedin: 'https://www.linkedin.com/in/john-hero-sapio-77aab0380',
+    facebook: 'https://www.facebook.com/johnhero.sapio.3'
   }
 }
