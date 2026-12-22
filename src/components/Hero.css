@@ -1,8 +1,9 @@
 .hero {
+  position: relative;
   min-height: calc(100vh - var(--nav-h));
   display: flex;
   align-items: center;
-  padding: 3rem 0;
+  padding: 3rem 0 5rem; /* room for the scroll arrow */
 }
 
 .hero-inner {
@@ -98,6 +99,39 @@
   border-radius: 12px;
 }
 
+/* small bouncing arrow at the bottom: there is more below */
+.scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+  animation:
+    fade-up 0.7s ease 0.8s both,
+    bounce 2s ease-in-out 1.5s infinite;
+  transition: color 0.2s ease;
+}
+
+.scroll-hint:hover,
+.scroll-hint:focus-visible {
+  color: var(--accent);
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
 /* parts of the hero fade up one after another when the page opens;
    each element sets its own delay with --d */
 .reveal {
@@ -144,11 +178,17 @@
   .hero-buttons {
     justify-content: center;
   }
+
+  /* on phones people scroll anyway, and the arrow could cover the buttons */
+  .scroll-hint {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .badge-dot,
-  .reveal {
+  .reveal,
+  .scroll-hint {
     animation: none;
   }
 }

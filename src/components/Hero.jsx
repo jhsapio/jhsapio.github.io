@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
 import photo from '../assets/profile.jpg'
-import { GitHubIcon } from './Icons.jsx'
+import { ChevronDownIcon, GitHubIcon } from './Icons.jsx'
 import './Hero.css'
 
 const NAME = profile.name + '.'
@@ -104,6 +104,9 @@ export default function Hero() {
           />
         </div>
       </div>
+      <a href="#about" className="scroll-hint" aria-label="Scroll down to About">
+        <ChevronDownIcon />
+      </a>
     </section>
   )
 }
