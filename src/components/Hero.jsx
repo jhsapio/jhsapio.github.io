@@ -5,6 +5,7 @@ import {
   ChevronDownIcon,
   FacebookIcon,
   GitHubIcon,
+  InstagramIcon,
   LinkedInIcon
 } from './Icons.jsx'
 import './Hero.css'
@@ -32,7 +33,8 @@ function withAccentDot(text) {
 const socials = [
   { key: 'github', label: 'GitHub', Icon: GitHubIcon },
   { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon },
-  { key: 'facebook', label: 'Facebook', Icon: FacebookIcon }
+  { key: 'facebook', label: 'Facebook', Icon: FacebookIcon },
+  { key: 'instagram', label: 'Instagram', Icon: InstagramIcon }
 ]
 
 // types the name, waits, erases it, and starts again

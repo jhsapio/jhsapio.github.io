@@ -11,6 +11,7 @@ export const profile = {
   links: {
     github: 'https://github.com/jhsapio',
     linkedin: 'https://www.linkedin.com/in/john-hero-sapio-77aab0380',
-    facebook: 'https://www.facebook.com/johnhero.sapio.3'
+    facebook: 'https://www.facebook.com/johnhero.sapio.3',
+    instagram: 'https://www.instagram.com/thereal_heroo/'
   }
 }
