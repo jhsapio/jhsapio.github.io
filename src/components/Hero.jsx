@@ -64,16 +64,16 @@ export default function Hero() {
     <section className="hero">
       <div className="container hero-inner">
         <div className="hero-text">
-          <span className="badge">
+          <span className="badge reveal" style={{ '--d': '0ms' }}>
             <span className="badge-dot" />
             {profile.openTo}
           </span>
           <TypingName />
-          <p className="hero-degree">
+          <p className="hero-degree reveal" style={{ '--d': '150ms' }}>
             {profile.degree} · {profile.school}
           </p>
-          <p className="hero-tagline">{profile.tagline}</p>
-          <div className="hero-buttons">
+          <p className="hero-tagline reveal" style={{ '--d': '250ms' }}>{profile.tagline}</p>
+          <div className="hero-buttons reveal" style={{ '--d': '350ms' }}>
             <a href="#projects" className="btn btn-primary">
               View projects
             </a>
@@ -94,7 +94,7 @@ export default function Hero() {
             )}
           </div>
         </div>
-        <div className="hero-photo">
+        <div className="hero-photo reveal" style={{ '--d': '200ms' }}>
           <img
             src={photo}
             alt={`Photo of ${profile.name}`}
