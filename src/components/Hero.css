@@ -70,10 +70,25 @@
 }
 
 .hero-degree {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.5rem;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--accent);
+}
+
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-location svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .hero-tagline {
@@ -176,7 +191,8 @@
   }
 
   .hero-buttons,
-  .hero-socials {
+  .hero-socials,
+  .hero-location {
     justify-content: center;
   }
 

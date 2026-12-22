@@ -5,6 +5,7 @@ export const profile = {
   name: 'John Hero S. Sapio',
   degree: 'BS Information Technology · Database Systems',
   school: 'MSU – Main Campus',
+  location: 'Marawi City, Philippines',
   tagline:
     'I build web apps from the database up: data models, access control, dashboards, and reports that people can actually use.',
   openTo: 'Open to OJT / internship',

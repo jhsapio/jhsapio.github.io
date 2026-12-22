@@ -7,7 +7,8 @@ import {
   GitHubIcon,
   InstagramIcon,
   LinkedInIcon,
-  MailIcon
+  MailIcon,
+  PinIcon
 } from './Icons.jsx'
 import './Hero.css'
 
@@ -88,6 +89,12 @@ export default function Hero() {
           <p className="hero-degree reveal" style={{ '--d': '150ms' }}>
             {profile.degree} · {profile.school}
           </p>
+          {profile.location && (
+            <p className="hero-location reveal" style={{ '--d': '200ms' }}>
+              <PinIcon />
+              {profile.location}
+            </p>
+          )}
           <p className="hero-tagline reveal" style={{ '--d': '250ms' }}>
             {profile.tagline}
           </p>
