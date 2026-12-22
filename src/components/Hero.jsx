@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react'
+import { profile } from '../data.js'
+import './Hero.css'
+
+const NAME = profile.name + '.'
+const HOLD_MS = 5000 // how long the full name stays before it is erased
+
+// skip the animation for people who turned on "reduce motion"
+const reduceMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches
+
+// the final "." is drawn in the accent color
+function withAccentDot(text) {
+  if (!text.endsWith('.')) return text
+  return (
+    <>
+      {text.slice(0, -1)}
+      <span className="accent">.</span>
+    </>
+  )
+}
+
+// types the name, waits, erases it, and starts again
+function TypingName() {
+  const [count, setCount] = useState(reduceMotion ? NAME.length : 0)
+  const [deleting, setDeleting] = useState(false)
+  const done = count === NAME.length
+
+  useEffect(() => {
+    if (reduceMotion) return
+    let id
+    if (!deleting && !done) {
+      // short pause before typing starts, then a steady, slightly human rhythm
+      const delay = count === 0 ? 600 : 75 + Math.random() * 35
+      id = setTimeout(() => setCount((c) => c + 1), delay)
+    } else if (!deleting && done) {
+      id = setTimeout(() => setDeleting(true), HOLD_MS)
+    } else if (count > 0) {
+      // erase faster than typing, like holding backspace
+      id = setTimeout(() => setCount((c) => c - 1), 40)
+    } else {
+      id = setTimeout(() => setDeleting(false), 300)
+    }
+    return () => clearTimeout(id)
+  }, [count, deleting, done])
+
+  return (
+    <h1 className="hero-name" aria-label={profile.name}>
+      <span aria-hidden="true">
+        {withAccentDot(NAME.slice(0, count))}
+        <span className={done && !deleting ? 'caret blink' : 'caret'} />
+        {/* untyped letters stay invisible so the name never shifts */}
+        <span className="ghost">{NAME.slice(count)}</span>
+      </span>
+    </h1>
+  )
+}
+
+export default function Hero() {
+  return (
+    <section className="hero">
+      <div className="container hero-inner">
+        <div className="hero-text">
+          <span className="badge">
+            <span className="badge-dot" />
+            {profile.openTo}
+          </span>
+          <TypingName />
+          <p className="hero-degree">
+            {profile.degree} · {profile.school}
+          </p>
+          <p className="hero-tagline">{profile.tagline}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
