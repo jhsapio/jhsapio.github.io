@@ -6,7 +6,8 @@ import {
   FacebookIcon,
   GitHubIcon,
   InstagramIcon,
-  LinkedInIcon
+  LinkedInIcon,
+  MailIcon
 } from './Icons.jsx'
 import './Hero.css'
 
@@ -34,7 +35,8 @@ const socials = [
   { key: 'github', label: 'GitHub', Icon: GitHubIcon },
   { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon },
   { key: 'facebook', label: 'Facebook', Icon: FacebookIcon },
-  { key: 'instagram', label: 'Instagram', Icon: InstagramIcon }
+  { key: 'instagram', label: 'Instagram', Icon: InstagramIcon },
+  { key: 'email', label: 'Email', Icon: MailIcon }
 ]
 
 // types the name, waits, erases it, and starts again
@@ -105,8 +107,11 @@ export default function Hero() {
                   key={key}
                   href={profile.links[key]}
                   className="icon-btn"
-                  target="_blank"
-                  rel="noreferrer"
+                  // web links open in a new tab; mailto: opens the email app
+                  {...(profile.links[key].startsWith('http') && {
+                    target: '_blank',
+                    rel: 'noreferrer'
+                  })}
                   aria-label={label}
                   title={label}
                 >
