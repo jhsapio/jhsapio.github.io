@@ -92,11 +92,11 @@
   margin-top: 2rem;
 }
 
-/* the GitHub icon matches the buttons' height */
-.hero-buttons .icon-btn {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
 }
 
 /* small bouncing arrow at the bottom: there is more below */
@@ -175,7 +175,8 @@
     margin-inline: auto;
   }
 
-  .hero-buttons {
+  .hero-buttons,
+  .hero-socials {
     justify-content: center;
   }
 

@@ -9,6 +9,7 @@ export const profile = {
     'I build web apps from the database up: data models, access control, dashboards, and reports that people can actually use.',
   openTo: 'Open to OJT / internship',
   links: {
-    github: 'https://github.com/jhsapio'
+    github: 'https://github.com/jhsapio',
+    linkedin: 'https://www.linkedin.com/in/john-hero-sapio-77aab0380'
   }
 }

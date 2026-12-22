@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data.js'
 import photo from '../assets/profile.jpg'
-import { ChevronDownIcon, GitHubIcon } from './Icons.jsx'
+import { ChevronDownIcon, GitHubIcon, LinkedInIcon } from './Icons.jsx'
 import './Hero.css'
 
 const NAME = profile.name + '.'
@@ -22,6 +22,12 @@ function withAccentDot(text) {
     </>
   )
 }
+
+// social icons under the buttons; a link left '' in data.js is skipped
+const socials = [
+  { key: 'github', label: 'GitHub', Icon: GitHubIcon },
+  { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon }
+]
 
 // types the name, waits, erases it, and starts again
 function TypingName() {
@@ -72,7 +78,9 @@ export default function Hero() {
           <p className="hero-degree reveal" style={{ '--d': '150ms' }}>
             {profile.degree} · {profile.school}
           </p>
-          <p className="hero-tagline reveal" style={{ '--d': '250ms' }}>{profile.tagline}</p>
+          <p className="hero-tagline reveal" style={{ '--d': '250ms' }}>
+            {profile.tagline}
+          </p>
           <div className="hero-buttons reveal" style={{ '--d': '350ms' }}>
             <a href="#projects" className="btn btn-primary">
               View projects
@@ -80,18 +88,23 @@ export default function Hero() {
             <a href="#contact" className="btn">
               Contact me
             </a>
-            {profile.links.github && (
-              <a
-                href={profile.links.github}
-                className="icon-btn"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub profile"
-                title="GitHub"
-              >
-                <GitHubIcon />
-              </a>
-            )}
+          </div>
+          <div className="hero-socials reveal" style={{ '--d': '450ms' }}>
+            {socials
+              .filter((s) => profile.links[s.key])
+              .map(({ key, label, Icon }) => (
+                <a
+                  key={key}
+                  href={profile.links[key]}
+                  className="icon-btn"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon />
+                </a>
+              ))}
           </div>
         </div>
         <div className="hero-photo reveal" style={{ '--d': '200ms' }}>
