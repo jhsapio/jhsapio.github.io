@@ -17,3 +17,9 @@ export const profile = {
     email: 'mailto:sapiojohnhero@gmail.com'
   }
 }
+
+export const about = [
+  "I'm a BSIT student majoring in Database Systems at MSU – Main Campus in Marawi City. I like turning messy data into things people can actually use: clear dashboards, simple reports, and systems that are easy to work with.",
+  'For our capstone, I helped build MSU-SDVS, a student data visualization system for the university, using Vue, Quasar, and Firebase. It taught me that good software is in the details: access rules, data validation, and testing every flow before it ships.',
+  "I'm looking for an OJT where I can learn from a real team, especially in web development, QA, data analytics, or database work."
+]
