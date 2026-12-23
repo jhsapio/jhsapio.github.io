@@ -75,3 +75,9 @@ export const PinIcon = () => (
     <circle cx="12" cy="10" r="3" />
   </svg>
 )
+
+export const ArrowUpIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+)
