@@ -1,4 +1,5 @@
 import Section from './Section.jsx'
+import GitHubActivity from './GitHubActivity.jsx'
 import { about } from '../data.js'
 import './About.css'
 
@@ -11,6 +12,7 @@ export default function About() {
             <p key={i}>{p}</p>
           ))}
         </div>
+        <GitHubActivity />
       </div>
     </Section>
   )
