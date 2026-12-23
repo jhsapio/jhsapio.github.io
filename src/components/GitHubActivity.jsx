@@ -9,6 +9,17 @@ const WEEKS = 26 // about six months fits nicely beside the About text
 // public mirror of the GitHub contribution graph (allows browser requests)
 const API = `https://github-contributions-api.jogruber.de/v4/${USER}?y=last`
 
+// e.g. "14 contributions on Dec 22, 2026"
+function describe(day) {
+  const when = new Date(day.date + 'T00:00').toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  })
+  const n = day.count
+  return `${n === 0 ? 'No' : n} contribution${n === 1 ? '' : 's'} on ${when}`
+}
+
 // turn the list of days into columns of 7 (Sunday to Saturday)
 function toWeeks(days) {
   const recent = days.slice(-WEEKS * 7)
@@ -20,13 +31,13 @@ function toWeeks(days) {
 }
 
 export default function GitHubActivity() {
-  const [days, setDays] = useState(null)
+  const [data, setData] = useState(null)
 
   useEffect(() => {
     let alive = true
     fetch(API)
       .then((r) => r.json())
-      .then((data) => alive && setDays(data.contributions))
+      .then((json) => alive && setData(json))
       .catch(() => {})
     return () => {
       alive = false
@@ -46,9 +57,9 @@ export default function GitHubActivity() {
           <GitHubIcon />@{USER}
         </a>
       </div>
-      {days && (
+      {data && (
         <div className="activity-grid" style={{ '--weeks': WEEKS }}>
-          {toWeeks(days).map((week, w) => (
+          {toWeeks(data.contributions).map((week, w) => (
             <div key={w} className="activity-week">
               {week.map((day, d) =>
                 day ? (
@@ -56,6 +67,7 @@ export default function GitHubActivity() {
                     key={day.date}
                     className="activity-day"
                     data-level={day.level}
+                    title={describe(day)}
                   />
                 ) : (
                   <span key={`pad-${d}`} className="activity-day empty" />
@@ -65,7 +77,20 @@ export default function GitHubActivity() {
           ))}
         </div>
       )}
-      <p className="activity-note">Last 6 months · updates on its own</p>
+      <div className="activity-foot">
+        <p className="activity-note">
+          {data
+            ? `${data.total.lastYear} contributions in the last year`
+            : 'Last 6 months'}
+        </p>
+        <div className="activity-legend" aria-hidden="true">
+          Less
+          {[0, 1, 2, 3, 4].map((level) => (
+            <span key={level} className="activity-day" data-level={level} />
+          ))}
+          More
+        </div>
+      </div>
     </div>
   )
 }
