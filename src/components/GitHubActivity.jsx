@@ -32,13 +32,17 @@ function toWeeks(days) {
 
 export default function GitHubActivity() {
   const [data, setData] = useState(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     let alive = true
     fetch(API)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(r.status)
+        return r.json()
+      })
       .then((json) => alive && setData(json))
-      .catch(() => {})
+      .catch(() => alive && setFailed(true))
     return () => {
       alive = false
     }
@@ -57,6 +61,30 @@ export default function GitHubActivity() {
           <GitHubIcon />@{USER}
         </a>
       </div>
+      {!data && !failed && (
+        // grey squares that pulse while the data loads
+        <div
+          className="activity-grid loading"
+          style={{ '--weeks': WEEKS }}
+          aria-label="Loading GitHub activity"
+        >
+          {Array.from({ length: WEEKS }, (_, w) => (
+            <div key={w} className="activity-week">
+              {Array.from({ length: 7 }, (_, d) => (
+                <span key={d} className="activity-day" />
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      {failed && (
+        <p className="activity-error">
+          Couldn't load the activity right now.{' '}
+          <a href={profile.links.github} target="_blank" rel="noreferrer">
+            See it on GitHub
+          </a>
+        </p>
+      )}
       {data && (
         <div className="activity-grid" style={{ '--weeks': WEEKS }}>
           {toWeeks(data.contributions).map((week, w) => (

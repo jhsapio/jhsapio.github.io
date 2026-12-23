@@ -102,3 +102,30 @@
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+.activity-grid.loading .activity-day {
+  animation: activity-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes activity-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.activity-error {
+  margin: 0;
+  padding: 1.5rem 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.activity-error a {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-grid.loading .activity-day {
+    animation: none;
+  }
+}
