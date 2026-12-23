@@ -27,6 +27,11 @@
   color-scheme: light;
 }
 
+/* nav links glide to their section instead of jumping */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -124,6 +129,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .caret.blink {
     animation: none;
   }
