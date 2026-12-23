@@ -1,0 +1,32 @@
+.coming-card {
+  max-width: 40rem;
+  padding: 1.75rem;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.coming-tag {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.coming-card p {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.coming-card p:last-child {
+  margin-bottom: 0;
+}
+
+.coming-card a {
+  color: var(--accent);
+}
