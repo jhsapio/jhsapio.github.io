@@ -20,6 +20,19 @@ function describe(day) {
   return `${n === 0 ? 'No' : n} contribution${n === 1 ? '' : 's'} on ${when}`
 }
 
+// days in a row with at least one contribution; today does not break the
+// streak yet if nothing has been pushed so far
+function currentStreak(days) {
+  let i = days.length - 1
+  if (days[i]?.count === 0) i--
+  let n = 0
+  while (i >= 0 && days[i].count > 0) {
+    n++
+    i--
+  }
+  return n
+}
+
 // turn the list of days into columns of 7 (Sunday to Saturday)
 function toWeeks(days) {
   const recent = days.slice(-WEEKS * 7)
@@ -51,7 +64,14 @@ export default function GitHubActivity() {
   return (
     <div className="activity-card">
       <div className="activity-head">
-        <h3>GitHub activity</h3>
+        <div className="activity-title">
+          <h3>GitHub activity</h3>
+          {data && currentStreak(data.contributions) > 1 && (
+            <span className="activity-streak">
+              🔥 {currentStreak(data.contributions)}-day streak
+            </span>
+          )}
+        </div>
         <a
           href={profile.links.github}
           target="_blank"
