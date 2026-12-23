@@ -4,6 +4,20 @@
   scroll-margin-top: var(--nav-h);
 }
 
+/* hidden until it scrolls into view (see Section.jsx) */
+.section > .container {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.section.is-visible > .container {
+  opacity: 1;
+  transform: none;
+}
+
 .section-label {
   margin: 0 0 0.5rem;
   font-size: 0.8rem;
@@ -26,5 +40,13 @@
 
   .section-title {
     margin-bottom: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section > .container {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
