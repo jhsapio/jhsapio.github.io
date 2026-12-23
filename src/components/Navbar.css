@@ -8,6 +8,18 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* thin bar along the bottom of the navbar that grows as you scroll */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 .navbar-inner {
   height: 100%;
   display: flex;
