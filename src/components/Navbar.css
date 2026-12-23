@@ -41,6 +41,11 @@
   color: var(--text);
 }
 
+/* the link of the section you are reading */
+.nav-links a.active {
+  color: var(--accent);
+}
+
 .nav-actions {
   display: flex;
   align-items: center;

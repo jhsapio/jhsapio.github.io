@@ -46,6 +46,28 @@ export default function Navbar() {
     }
   }, [open])
 
+  // which section is in the middle of the screen right now
+  const [active, setActive] = useState('')
+
+  useEffect(() => {
+    const targets = sections
+      .map((s) => document.getElementById(s))
+      .filter(Boolean)
+    if (!targets.length || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id)
+          else setActive((cur) => (cur === e.target.id ? '' : cur))
+        })
+      },
+      // only a thin band across the middle of the screen counts
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    targets.forEach((t) => observer.observe(t))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
@@ -59,7 +81,13 @@ export default function Navbar() {
           aria-label="Main"
         >
           {sections.map((s) => (
-            <a key={s} href={`#${s}`} onClick={close}>
+            <a
+              key={s}
+              href={`#${s}`}
+              onClick={close}
+              className={active === s ? 'active' : undefined}
+              aria-current={active === s ? 'true' : undefined}
+            >
               {s[0].toUpperCase() + s.slice(1)}
             </a>
           ))}
