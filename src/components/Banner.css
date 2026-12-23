@@ -1,0 +1,19 @@
+.wip-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.wip-banner a {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
