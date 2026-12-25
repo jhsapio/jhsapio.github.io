@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Section from './Section.jsx'
-import { skills } from '../data.js'
+import { howIWork, skills } from '../data.js'
 import { CheckCircleIcon, CodeIcon, DatabaseIcon, WrenchIcon } from './Icons.jsx'
 import './Skills.css'
 
@@ -89,6 +89,19 @@ export default function Skills() {
         {shown.map((g, i) => (
           <SkillGroup key={g.group} group={g.group} items={g.items} index={i} />
         ))}
+      </div>
+      <div className="skills-extra">
+        <div className="extra-card">
+          <h3>How I work</h3>
+          <ul className="check-list">
+            {howIWork.map((item) => (
+              <li key={item}>
+                <CheckCircleIcon />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   )

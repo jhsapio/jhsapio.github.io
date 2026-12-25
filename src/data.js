@@ -73,3 +73,11 @@ export const skills = [
     ]
   }
 ]
+
+// from "how-i-work.txt" in the GitHub profile README
+export const howIWork = [
+  'Small, clear commits',
+  "Code that's easy to read and maintain",
+  'Teamwork with Git and pull requests',
+  'Always learning something new'
+]

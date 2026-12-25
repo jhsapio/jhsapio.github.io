@@ -122,6 +122,47 @@
   border-radius: 4px;
 }
 
+.skills-extra {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.extra-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.extra-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.check-list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+
+.check-list svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: #22c55e;
+}
+
 @keyframes skill-in {
   from {
     opacity: 0;
