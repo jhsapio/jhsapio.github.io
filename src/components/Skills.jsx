@@ -51,6 +51,9 @@ function SkillGroup({ group, items, index }) {
   )
 }
 
+const allSkills = skills.flatMap((g) => g.items)
+const usedCount = allSkills.filter((s) => s.capstone).length
+
 const ALL = 'All'
 const tabs = [ALL, ...skills.map((g) => g.group)]
 
@@ -73,6 +76,11 @@ export default function Skills() {
           </button>
         ))}
       </div>
+      <p className="skills-summary">
+        {allSkills.length} skills across {skills.length} areas ·{' '}
+        <span className="used-dot" aria-hidden="true" /> {usedCount} used in
+        my capstone, MSU-SDVS
+      </p>
       {/* the key makes the cards play their fade-in again on every switch */}
       <div
         key={filter}

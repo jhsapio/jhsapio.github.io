@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .skill-tab {
@@ -30,6 +30,16 @@
   border-color: var(--accent);
   background: var(--accent);
   color: #fff;
+}
+
+.skills-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .skills-grid {
