@@ -14,10 +14,10 @@ const groupIcons = {
 // same icon set as the GitHub profile README
 const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
 
-function SkillGroup({ group, items }) {
+function SkillGroup({ group, items, index }) {
   const GroupIcon = groupIcons[group]
   return (
-    <div className="skill-group">
+    <div className="skill-group" style={{ '--i': index }}>
       <h3>
         {GroupIcon && (
           <span className="group-icon">
@@ -68,9 +68,13 @@ export default function Skills() {
           </button>
         ))}
       </div>
-      <div className="skills-grid">
-        {shown.map((g) => (
-          <SkillGroup key={g.group} group={g.group} items={g.items} />
+      {/* the key makes the cards play their fade-in again on every switch */}
+      <div
+        key={filter}
+        className={shown.length === 1 ? 'skills-grid single' : 'skills-grid'}
+      >
+        {shown.map((g, i) => (
+          <SkillGroup key={g.group} group={g.group} items={g.items} index={i} />
         ))}
       </div>
     </Section>
