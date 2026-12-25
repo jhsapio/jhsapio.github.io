@@ -77,6 +77,12 @@ export default function Navbar() {
       frame = 0
       const max = document.documentElement.scrollHeight - window.innerHeight
       setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0)
+      // the last section is too short to reach the middle of the screen,
+      // so mark it once the page is scrolled all the way down
+      if (max > 0 && window.scrollY >= max - 2) {
+        const last = [...sections].reverse().find((s) => document.getElementById(s))
+        if (last) setActive(last)
+      }
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
