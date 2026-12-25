@@ -81,3 +81,29 @@ export const ArrowUpIcon = () => (
     <path d="M12 19V5M5 12l7-7 7 7" />
   </svg>
 )
+
+export const CodeIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+  </svg>
+)
+
+export const DatabaseIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2">
+    <ellipse cx="12" cy="5" rx="9" ry="3" />
+    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+  </svg>
+)
+
+export const CheckCircleIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="12" cy="12" r="10" />
+    <path d="m8 12 3 3 5-6" />
+  </svg>
+)
+
+export const WrenchIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8 2.3 2.3a4 4 0 0 0 2.4 2Z" />
+  </svg>
+)

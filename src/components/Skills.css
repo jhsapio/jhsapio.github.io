@@ -12,8 +12,26 @@
 }
 
 .skill-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin: 0 0 1rem;
   font-size: 1.05rem;
+}
+
+.group-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+.group-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .skill-list {
