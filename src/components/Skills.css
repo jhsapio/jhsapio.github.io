@@ -105,6 +105,29 @@
   font-size: 0.9rem;
 }
 
+/* chips lift a little and light up when you point at them */
+.skill-chip {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* the group card's edge turns blue while you are inside it */
+.skill-group {
+  transition: border-color 0.2s ease;
+}
+
+.skill-group:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
 /* skills used in the capstone get a blue edge and dot */
 .skill-chip.used {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
@@ -206,6 +229,9 @@
 @media (prefers-reduced-motion: reduce) {
   .skill-group {
     animation: none;
+  }
+  .skill-chip:hover {
+    transform: none;
   }
 }
 
