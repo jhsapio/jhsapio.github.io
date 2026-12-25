@@ -25,17 +25,18 @@ export const about = [
 ]
 
 // icon: name on skillicons.dev (left out when there is none)
+// capstone: true = used in MSU-SDVS, shown with a blue dot
 export const skills = [
   {
     group: 'Frontend',
     items: [
-      { name: 'HTML', icon: 'html' },
-      { name: 'CSS', icon: 'css' },
+      { name: 'HTML', icon: 'html', capstone: true },
+      { name: 'CSS', icon: 'css', capstone: true },
       { name: 'Sass', icon: 'sass' },
-      { name: 'JavaScript', icon: 'js' },
-      { name: 'Vue 3', icon: 'vue' },
-      { name: 'Quasar' },
-      { name: 'Pinia', icon: 'pinia' },
+      { name: 'JavaScript', icon: 'js', capstone: true },
+      { name: 'Vue 3', icon: 'vue', capstone: true },
+      { name: 'Quasar', capstone: true },
+      { name: 'Pinia', icon: 'pinia', capstone: true },
       { name: 'React', icon: 'react' },
       { name: 'Vite', icon: 'vite' }
     ]
@@ -43,32 +44,32 @@ export const skills = [
   {
     group: 'Backend & Data',
     items: [
-      { name: 'Firebase Auth', icon: 'firebase' },
-      { name: 'Cloud Firestore', icon: 'firebase' },
-      { name: 'Security Rules' },
+      { name: 'Firebase Auth', icon: 'firebase', capstone: true },
+      { name: 'Cloud Firestore', icon: 'firebase', capstone: true },
+      { name: 'Security Rules', capstone: true },
       { name: 'Node.js', icon: 'nodejs' },
-      { name: 'Chart.js' },
-      { name: 'SheetJS (Excel/CSV)' },
-      { name: 'jsPDF' }
+      { name: 'Chart.js', capstone: true },
+      { name: 'SheetJS (Excel/CSV)', capstone: true },
+      { name: 'jsPDF', capstone: true }
     ]
   },
   {
     group: 'QA & Testing',
     items: [
-      { name: 'Manual testing' },
-      { name: 'Writing test cases' },
+      { name: 'Manual testing', capstone: true },
+      { name: 'Writing test cases', capstone: true },
       { name: 'Bug reporting' }
     ]
   },
   {
     group: 'Tools',
     items: [
-      { name: 'Git', icon: 'git' },
-      { name: 'GitHub', icon: 'github' },
+      { name: 'Git', icon: 'git', capstone: true },
+      { name: 'GitHub', icon: 'github', capstone: true },
       { name: 'VS Code', icon: 'vscode' },
       { name: 'pnpm', icon: 'pnpm' },
       { name: 'Vercel', icon: 'vercel' },
-      { name: 'EmailJS' }
+      { name: 'EmailJS', capstone: true }
     ]
   }
 ]

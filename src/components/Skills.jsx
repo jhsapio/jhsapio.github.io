@@ -28,7 +28,11 @@ function SkillGroup({ group, items, index }) {
       </h3>
       <ul className="skill-list">
         {items.map((s) => (
-          <li key={s.name} className="skill-chip">
+          <li
+            key={s.name}
+            className={s.capstone ? 'skill-chip used' : 'skill-chip'}
+            title={s.capstone ? 'Used in MSU-SDVS (capstone)' : undefined}
+          >
             {s.icon && (
               <img
                 src={iconUrl(s.icon)}
@@ -39,6 +43,7 @@ function SkillGroup({ group, items, index }) {
               />
             )}
             {s.name}
+            {s.capstone && <span className="used-dot" aria-label="used in capstone" />}
           </li>
         ))}
       </ul>

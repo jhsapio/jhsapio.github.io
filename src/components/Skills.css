@@ -95,6 +95,18 @@
   font-size: 0.9rem;
 }
 
+/* skills used in the capstone get a blue edge and dot */
+.skill-chip.used {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.used-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 .skill-chip img {
   display: block;
   border-radius: 4px;
