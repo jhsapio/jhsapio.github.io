@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Section from './Section.jsx'
 import { skills } from '../data.js'
 import { CheckCircleIcon, CodeIcon, DatabaseIcon, WrenchIcon } from './Icons.jsx'
@@ -45,11 +46,30 @@ function SkillGroup({ group, items }) {
   )
 }
 
+const ALL = 'All'
+const tabs = [ALL, ...skills.map((g) => g.group)]
+
 export default function Skills() {
+  const [filter, setFilter] = useState(ALL)
+  const shown = filter === ALL ? skills : skills.filter((g) => g.group === filter)
+
   return (
     <Section id="skills" label="Skills" title="What I work with">
+      <div className="skill-tabs" role="group" aria-label="Filter skills">
+        {tabs.map((t) => (
+          <button
+            key={t}
+            type="button"
+            className={t === filter ? 'skill-tab active' : 'skill-tab'}
+            aria-pressed={t === filter}
+            onClick={() => setFilter(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
       <div className="skills-grid">
-        {skills.map((g) => (
+        {shown.map((g) => (
           <SkillGroup key={g.group} group={g.group} items={g.items} />
         ))}
       </div>
