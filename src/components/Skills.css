@@ -124,7 +124,7 @@
 
 .skills-extra {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
@@ -163,6 +163,35 @@
   color: #22c55e;
 }
 
+.learning-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-list li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.learning-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.learning-name img {
+  border-radius: 4px;
+}
+
+.learning-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 @keyframes skill-in {
   from {
     opacity: 0;
@@ -181,7 +210,8 @@
 }
 
 @media (max-width: 720px) {
-  .skills-grid {
+  .skills-grid,
+  .skills-extra {
     grid-template-columns: 1fr;
   }
 }

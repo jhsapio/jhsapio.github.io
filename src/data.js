@@ -81,3 +81,9 @@ export const howIWork = [
   'Teamwork with Git and pull requests',
   'Always learning something new'
 ]
+
+// what I'm picking up right now; edit as this changes
+export const learning = [
+  { name: 'React', icon: 'react', note: 'building this portfolio with it' },
+  { name: 'QA testing', note: 'writing clearer, more complete test cases' }
+]
