@@ -36,6 +36,11 @@
   font-size: 0.9rem;
 }
 
+.skill-chip img {
+  display: block;
+  border-radius: 4px;
+}
+
 @media (max-width: 720px) {
   .skills-grid {
     grid-template-columns: 1fr;
