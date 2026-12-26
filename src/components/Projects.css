@@ -28,7 +28,7 @@
 
 .project-lists {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-top: 1.75rem;
 }
@@ -64,7 +64,18 @@
   color: var(--accent);
 }
 
+/* what I built myself gets a green check instead of the arrow */
+.project-list.mine li::before {
+  content: '✓';
+  color: #22c55e;
+  font-weight: 700;
+}
+
 @media (max-width: 720px) {
+  .project-lists {
+    grid-template-columns: 1fr;
+  }
+
   .project-featured {
     padding: 1.5rem;
   }

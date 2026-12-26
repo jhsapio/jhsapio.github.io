@@ -18,6 +18,14 @@ function FeaturedProject({ project }) {
               ))}
             </ul>
           </div>
+          <div>
+            <h4>My part</h4>
+            <ul className="project-list mine">
+              {project.myPart.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </article>
