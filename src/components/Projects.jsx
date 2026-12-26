@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Section from './Section.jsx'
 import { profile, projects } from '../data.js'
-import { ArrowLeftIcon, ArrowRightIcon } from './Icons.jsx'
+import { ArrowLeftIcon, ArrowRightIcon, CloseIcon } from './Icons.jsx'
 import './Projects.css'
 
 const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
@@ -14,7 +14,7 @@ function offsetOf(i, active, n) {
   return offset
 }
 
-function Carousel({ active, onSelect }) {
+function Carousel({ active, onSelect, onOpen }) {
   const n = projects.length
   const go = (step) => onSelect((active + step + n) % n)
   return (
@@ -52,8 +52,9 @@ function Carousel({ active, onSelect }) {
               }}
               tabIndex={hidden ? -1 : 0}
               aria-hidden={hidden}
-              aria-label={center ? p.name : `Show ${p.name}`}
-              onClick={() => onSelect(i)}
+              aria-label={center ? `${p.name}: see details` : `Show ${p.name}`}
+              // the center card opens the details; a side card slides to the middle
+              onClick={() => (center ? onOpen() : onSelect(i))}
             >
               <img
                 src={p.image}
@@ -74,7 +75,7 @@ function Carousel({ active, onSelect }) {
   )
 }
 
-function ProjectDetails({ project }) {
+function ProjectDetails({ project, onLeave }) {
   return (
     <article className="project-details">
       <ul className="project-badges">
@@ -132,10 +133,34 @@ function ProjectDetails({ project }) {
           </li>
         ))}
       </ul>
+      {(project.links.live || project.links.code) && (
+        <div className="project-actions">
+          {project.links.live && (
+            <a
+              href={project.links.live}
+              className="btn btn-primary"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit live site
+            </a>
+          )}
+          {project.links.code && (
+            <a
+              href={project.links.code}
+              className="btn"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View code
+            </a>
+          )}
+        </div>
+      )}
       {/* private projects with no public links: offer a walkthrough */}
       {!project.links.live && !project.links.code && (
         <div className="project-actions">
-          <a href="#contact" className="btn btn-primary">
+          <a href="#contact" className="btn btn-primary" onClick={onLeave}>
             Ask for a demo
           </a>
           <p className="project-note">
@@ -148,12 +173,71 @@ function ProjectDetails({ project }) {
   )
 }
 
+// popup with everything about one project; uses <dialog>, so Escape and
+// focus handling come from the browser
+function ProjectModal({ project, onClose }) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const dialog = ref.current
+    if (!project) return
+    dialog.showModal()
+    document.body.style.overflow = 'hidden' // keep the page still behind it
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [project])
+
+  const close = () => ref.current?.close()
+
+  return (
+    <dialog
+      ref={ref}
+      className="project-modal"
+      onClose={onClose}
+      // a click on the dark backdrop (outside the panel) closes it
+      onClick={(e) => e.target === ref.current && close()}
+      aria-label={project ? `${project.name} details` : undefined}
+    >
+      {project && (
+        <div className="modal-panel">
+          <button
+            type="button"
+            className="icon-btn modal-close"
+            aria-label="Close"
+            onClick={close}
+          >
+            <CloseIcon />
+          </button>
+          <img
+            className="modal-shot"
+            src={project.image}
+            alt={`Screenshot of ${project.name}`}
+            width="1200"
+            height="591"
+          />
+          <ProjectDetails project={project} onLeave={close} />
+        </div>
+      )}
+    </dialog>
+  )
+}
+
 export default function Projects() {
   const [active, setActive] = useState(0)
+  const [open, setOpen] = useState(false)
   return (
     <Section id="projects" label="Projects" title="Things I've built">
-      <Carousel active={active} onSelect={setActive} />
-      <ProjectDetails project={projects[active]} />
+      <Carousel
+        active={active}
+        onSelect={setActive}
+        onOpen={() => setOpen(true)}
+      />
+      <p className="carousel-hint">Click the middle card to see the details</p>
+      <ProjectModal
+        project={open ? projects[active] : null}
+        onClose={() => setOpen(false)}
+      />
       <div className="project-more">
         <p>
           <strong>More projects on the way.</strong> Smaller builds and
