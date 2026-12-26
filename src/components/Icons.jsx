@@ -107,3 +107,15 @@ export const WrenchIcon = () => (
     <path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8 2.3 2.3a4 4 0 0 0 2.4 2Z" />
   </svg>
 )
+
+export const ArrowLeftIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2.2">
+    <path d="M19 12H5M12 19l-7-7 7-7" />
+  </svg>
+)
+
+export const ArrowRightIcon = () => (
+  <svg {...base} fill="none" stroke="currentColor" strokeWidth="2.2">
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+)

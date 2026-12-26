@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Section from './Section.jsx'
 import { profile, projects } from '../data.js'
+import { ArrowLeftIcon, ArrowRightIcon } from './Icons.jsx'
 import './Projects.css'
 
 const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
@@ -15,41 +16,60 @@ function offsetOf(i, active, n) {
 
 function Carousel({ active, onSelect }) {
   const n = projects.length
+  const go = (step) => onSelect((active + step + n) % n)
   return (
-    <div className="carousel">
-      {projects.map((p, i) => {
-        const offset = offsetOf(i, active, n)
-        const center = offset === 0
-        const hidden = Math.abs(offset) > 1
-        return (
-          <button
-            key={p.name}
-            type="button"
-            className={center ? 'pcard center' : 'pcard'}
-            style={{
-              transform: `translateX(${offset * 72}%) scale(${center ? 1 : 0.82})`,
-              opacity: hidden ? 0 : center ? 1 : 0.4,
-              zIndex: center ? 2 : 1
-            }}
-            tabIndex={hidden ? -1 : 0}
-            aria-hidden={hidden}
-            aria-label={center ? p.name : `Show ${p.name}`}
-            onClick={() => onSelect(i)}
-          >
-            <img
-              src={p.image}
-              alt=""
-              width="1200"
-              height="591"
-              loading="lazy"
-            />
-            <span className="pcard-body">
-              <span className="pcard-name">{p.name}</span>
-              <span className="pcard-sub">{p.subtitle}</span>
-            </span>
-          </button>
-        )
-      })}
+    <div className="carousel-wrap">
+      <button
+        type="button"
+        className="carousel-arrow prev"
+        aria-label="Previous project"
+        onClick={() => go(-1)}
+      >
+        <ArrowLeftIcon />
+      </button>
+      <button
+        type="button"
+        className="carousel-arrow next"
+        aria-label="Next project"
+        onClick={() => go(1)}
+      >
+        <ArrowRightIcon />
+      </button>
+      <div className="carousel">
+        {projects.map((p, i) => {
+          const offset = offsetOf(i, active, n)
+          const center = offset === 0
+          const hidden = Math.abs(offset) > 1
+          return (
+            <button
+              key={p.name}
+              type="button"
+              className={center ? 'pcard center' : 'pcard'}
+              style={{
+                transform: `translateX(${offset * 72}%) scale(${center ? 1 : 0.82})`,
+                opacity: hidden ? 0 : center ? 1 : 0.4,
+                zIndex: center ? 2 : 1
+              }}
+              tabIndex={hidden ? -1 : 0}
+              aria-hidden={hidden}
+              aria-label={center ? p.name : `Show ${p.name}`}
+              onClick={() => onSelect(i)}
+            >
+              <img
+                src={p.image}
+                alt=""
+                width="1200"
+                height="591"
+                loading="lazy"
+              />
+              <span className="pcard-body">
+                <span className="pcard-name">{p.name}</span>
+                <span className="pcard-sub">{p.subtitle}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
