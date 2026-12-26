@@ -11,6 +11,14 @@ function FeaturedProject({ project }) {
         <h3 className="project-name">{project.name}</h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-desc">{project.description}</p>
+        <dl className="project-stats">
+          {project.stats.map((s) => (
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="project-lists">
           <div>
             <h4>Features</h4>
