@@ -4,9 +4,38 @@ import './Projects.css'
 
 const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
 
+// a drawn mini dashboard that stands in until the real screenshots
+// (with sample data only) are added
+function PreviewSketch() {
+  const bars = [45, 70, 55, 90, 65, 80, 50]
+  return (
+    <figure className="project-preview">
+      <div className="sketch" aria-hidden="true">
+        <div className="sketch-top">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="sketch-cards">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="sketch-chart">
+          {bars.map((h, i) => (
+            <b key={i} style={{ height: `${h}%` }} />
+          ))}
+        </div>
+      </div>
+      <figcaption>Screenshots with sample data coming Dec 27</figcaption>
+    </figure>
+  )
+}
+
 function FeaturedProject({ project }) {
   return (
     <article className="project-featured">
+      <PreviewSketch />
       <div className="project-body">
         <h3 className="project-name">{project.name}</h3>
         <p className="project-subtitle">{project.subtitle}</p>
