@@ -129,5 +129,54 @@ export const projects = [
     // the live system holds real student data and the repo is private,
     // so there are no public links; visitors can ask for a demo instead
     links: { live: '', code: '' }
+  },
+  {
+    name: 'LAYAG',
+    subtitle: 'FIL 101 Final Project · Sama Dilaut Digital Heritage',
+    description:
+      'A digital home for the Sama Dilaut language, culture, and history: Sinama words and expressions, maritime traditions, lepa boats, and community stories.',
+    features: [
+      'Browse Sinama words, traditions, stories, and lepa boats',
+      'Accounts for registered users and administrators',
+      'Community contributions and simple analytics',
+      'Light and dark themes',
+      'Plain HTML, CSS, and JavaScript with no build step'
+    ],
+    myPart: [], // TODO: ask what I built in this project
+    tech: [
+      { name: 'HTML', icon: 'html' },
+      { name: 'CSS', icon: 'css' },
+      { name: 'JavaScript', icon: 'js' },
+      { name: 'Vercel', icon: 'vercel' }
+    ],
+    stats: [],
+    badges: ['Group project', 'Live'],
+    links: {
+      live: 'https://layag-project-msu.vercel.app',
+      code: 'https://github.com/Abdulazis-edres10/fil101_systemProject'
+    }
+  },
+  {
+    name: 'Cultural Heritage DB',
+    subtitle: 'ITD110 Group Project',
+    description:
+      'A cultural heritage database with an admin portal for managing entries and public listings that anyone can browse.',
+    features: [
+      'Admin portal with login and registration',
+      'Public listings that visitors can browse without an account',
+      'Built with React and TypeScript on Vite'
+    ],
+    myPart: [], // TODO: ask what I built in this project
+    tech: [
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'ts' },
+      { name: 'Vite', icon: 'vite' }
+    ],
+    stats: [],
+    badges: ['Group project'],
+    links: {
+      live: '',
+      code: 'https://github.com/Piiipang1/itd110-cultural-heritage-project'
+    }
   }
 ]
