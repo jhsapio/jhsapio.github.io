@@ -243,6 +243,33 @@
   color: var(--text);
 }
 
+/* the featured card glows a little and the bars grow when you point at it */
+.project-featured {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-featured:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  box-shadow: 0 20px 50px -25px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.sketch-chart b {
+  transform-origin: bottom;
+  transition: transform 0.4s ease;
+}
+
+.project-featured:hover .sketch-chart b {
+  transform: scaleY(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-featured:hover .sketch-chart b {
+    transform: none;
+  }
+}
+
 /* what I built myself gets a green check instead of the arrow */
 .project-list.mine li::before {
   content: '✓';
