@@ -8,6 +8,17 @@
   background: var(--surface);
 }
 
+.project-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 591;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
 /* stand-in picture: a tiny dashboard drawn with boxes */
 .project-preview {
   margin: 0;

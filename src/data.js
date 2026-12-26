@@ -1,6 +1,11 @@
 // All the portfolio's text lives here: edit this file to change the content.
 // A link left as '' is hidden on the page.
 
+// project screenshots (emails and browser bars removed before adding them)
+import sdvsShot from './assets/projects/sdvs.jpg'
+import layagShot from './assets/projects/layag.jpg'
+import itd110Shot from './assets/projects/itd110.jpg'
+
 export const profile = {
   name: 'John Hero S. Sapio',
   degree: 'BS Information Technology · Database Systems',
@@ -92,6 +97,7 @@ export const learning = [
 export const projects = [
   {
     name: 'MSU-SDVS',
+    image: sdvsShot,
     subtitle: 'Student Data Visualization System',
     description:
       "A web system for Mindanao State University – Main Campus that turns student records into dashboards, reports, and searchable data for the university's offices.",
@@ -132,6 +138,7 @@ export const projects = [
   },
   {
     name: 'LAYAG',
+    image: layagShot,
     subtitle: 'FIL 101 Final Project · Sama Dilaut Digital Heritage',
     description:
       'A digital home for the Sama Dilaut language, culture, and history: Sinama words and expressions, maritime traditions, lepa boats, and community stories.',
@@ -158,6 +165,7 @@ export const projects = [
   },
   {
     name: 'Cultural Heritage DB',
+    image: itd110Shot,
     subtitle: 'ITD110 Group Project',
     description:
       'A cultural heritage database with an admin portal for managing entries and public listings that anyone can browse.',

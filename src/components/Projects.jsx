@@ -35,7 +35,18 @@ function PreviewSketch() {
 function FeaturedProject({ project }) {
   return (
     <article className="project-featured">
-      <PreviewSketch />
+      {project.image ? (
+        <img
+          className="project-shot"
+          src={project.image}
+          alt={`Screenshot of ${project.name}`}
+          width="1200"
+          height="591"
+          loading="lazy"
+        />
+      ) : (
+        <PreviewSketch />
+      )}
       <div className="project-body">
         <ul className="project-badges">
           {project.badges.map((b) => (
