@@ -87,3 +87,47 @@ export const learning = [
   { name: 'React', icon: 'react', note: 'building this portfolio with it' },
   { name: 'QA testing', note: 'writing clearer, more complete test cases' }
 ]
+
+// projects: the first one is shown as the large featured card
+export const projects = [
+  {
+    name: 'MSU-SDVS',
+    subtitle: 'Student Data Visualization System',
+    description:
+      "A web system for Mindanao State University – Main Campus that turns student records into dashboards, reports, and searchable data for the university's offices.",
+    features: [
+      'Dashboards by college, year level, sex, age, grades, and an interactive map of home regions',
+      'CSV and Excel upload with validation, cleaning, and duplicate checks',
+      'Five user roles, with access enforced by Firestore security rules',
+      'Custom search with filters, trends across terms, and CSV export',
+      'Excel and PDF reports, activity logs, and notifications'
+    ],
+    myPart: [
+      'Account sign-up with an institutional email, admin approval, and approval or rejection emails',
+      'Firestore security rules for the five roles',
+      'Data upload and the admin-approved student deletion flow',
+      'Per-term summaries so the dashboards load quickly',
+      'Chart animations, settings, and help pages'
+    ],
+    tech: [
+      { name: 'Vue 3', icon: 'vue' },
+      { name: 'Quasar' },
+      { name: 'Pinia', icon: 'pinia' },
+      { name: 'Firebase', icon: 'firebase' },
+      { name: 'Chart.js' },
+      { name: 'SheetJS' },
+      { name: 'jsPDF' },
+      { name: 'EmailJS' }
+    ],
+    stats: [
+      { value: '2', label: 'developers' },
+      { value: '5', label: 'user roles' },
+      { value: '675', label: 'commits' },
+      { value: '6 mo', label: 'Jun – Dec 2026' }
+    ],
+    badges: ['Capstone', 'Defended Dec 2026'],
+    // the live system holds real student data and the repo is private,
+    // so there are no public links; visitors can ask for a demo instead
+    links: { live: '', code: '' }
+  }
+]
