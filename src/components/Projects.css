@@ -222,6 +222,27 @@
   line-height: 1.5;
 }
 
+.project-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+}
+
+.project-more p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project-more strong {
+  color: var(--text);
+}
+
 /* what I built myself gets a green check instead of the arrow */
 .project-list.mine li::before {
   content: '✓';

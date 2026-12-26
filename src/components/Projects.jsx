@@ -1,5 +1,5 @@
 import Section from './Section.jsx'
-import { projects } from '../data.js'
+import { profile, projects } from '../data.js'
 import './Projects.css'
 
 const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
@@ -109,6 +109,20 @@ export default function Projects() {
   return (
     <Section id="projects" label="Projects" title="Things I've built">
       <FeaturedProject project={featured} />
+      <div className="project-more">
+        <p>
+          <strong>More projects on the way.</strong> Smaller builds and
+          experiments live on my GitHub in the meantime.
+        </p>
+        <a
+          href={`${profile.links.github}?tab=repositories`}
+          className="btn"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Browse my repos
+        </a>
+      </div>
     </Section>
   )
 }
