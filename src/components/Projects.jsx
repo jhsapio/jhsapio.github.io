@@ -37,6 +37,12 @@ function FeaturedProject({ project }) {
     <article className="project-featured">
       <PreviewSketch />
       <div className="project-body">
+        <ul className="project-badges">
+          {project.badges.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+          {!project.links.code && <li className="muted">Private repo</li>}
+        </ul>
         <h3 className="project-name">{project.name}</h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-desc">{project.description}</p>
