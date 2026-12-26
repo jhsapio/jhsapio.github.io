@@ -88,6 +88,17 @@ function FeaturedProject({ project }) {
             </li>
           ))}
         </ul>
+        {!project.links.live && (
+          <div className="project-actions">
+            <a href="#contact" className="btn btn-primary">
+              Ask for a demo
+            </a>
+            <p className="project-note">
+              The live system holds real student records, so it isn't public.
+              I'm happy to walk you through it.
+            </p>
+          </div>
+        )}
       </div>
     </article>
   )
