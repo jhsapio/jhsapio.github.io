@@ -9,6 +9,16 @@ function FeaturedProject({ project }) {
         <h3 className="project-name">{project.name}</h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-desc">{project.description}</p>
+        <div className="project-lists">
+          <div>
+            <h4>Features</h4>
+            <ul className="project-list">
+              {project.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </article>
   )
