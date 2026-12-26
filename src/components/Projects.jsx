@@ -2,6 +2,8 @@ import Section from './Section.jsx'
 import { projects } from '../data.js'
 import './Projects.css'
 
+const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
+
 function FeaturedProject({ project }) {
   return (
     <article className="project-featured">
@@ -27,6 +29,22 @@ function FeaturedProject({ project }) {
             </ul>
           </div>
         </div>
+        <ul className="project-tech" aria-label="Built with">
+          {project.tech.map((t) => (
+            <li key={t.name}>
+              {t.icon && (
+                <img
+                  src={iconUrl(t.icon)}
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                />
+              )}
+              {t.name}
+            </li>
+          ))}
+        </ul>
       </div>
     </article>
   )

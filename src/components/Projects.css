@@ -64,6 +64,30 @@
   color: var(--accent);
 }
 
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.project-tech img {
+  border-radius: 3px;
+}
+
 /* what I built myself gets a green check instead of the arrow */
 .project-list.mine li::before {
   content: '✓';
