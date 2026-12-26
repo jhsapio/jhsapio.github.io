@@ -71,6 +71,18 @@ function Carousel({ active, onSelect, onOpen }) {
           )
         })}
       </div>
+      <div className="carousel-dots" role="group" aria-label="Choose a project">
+        {projects.map((p, i) => (
+          <button
+            key={p.name}
+            type="button"
+            className={i === active ? 'dot active' : 'dot'}
+            aria-label={p.name}
+            aria-current={i === active}
+            onClick={() => onSelect(i)}
+          />
+        ))}
+      </div>
     </div>
   )
 }
