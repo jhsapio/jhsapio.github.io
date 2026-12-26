@@ -17,8 +17,32 @@ function offsetOf(i, active, n) {
 function Carousel({ active, onSelect, onOpen }) {
   const n = projects.length
   const go = (step) => onSelect((active + step + n) % n)
+
+  // swipe left or right on a phone; a short drag still counts as a tap
+  const startX = useRef(null)
+  const onTouchStart = (e) => {
+    startX.current = e.touches[0].clientX
+  }
+  const onTouchEnd = (e) => {
+    if (startX.current === null) return
+    const dx = e.changedTouches[0].clientX - startX.current
+    startX.current = null
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
+  }
+
+  // left and right arrow keys work while focus is inside the carousel
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') go(-1)
+    if (e.key === 'ArrowRight') go(1)
+  }
+
   return (
-    <div className="carousel-wrap">
+    <div
+      className="carousel-wrap"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onKeyDown={onKeyDown}
+    >
       <button
         type="button"
         className="carousel-arrow prev"
