@@ -1,62 +1,72 @@
+import { useState } from 'react'
 import Section from './Section.jsx'
 import { profile, projects } from '../data.js'
 import './Projects.css'
 
 const iconUrl = (id) => `https://skillicons.dev/icons?i=${id}`
 
-// a drawn mini dashboard that stands in until the real screenshots
-// (with sample data only) are added
-function PreviewSketch() {
-  const bars = [45, 70, 55, 90, 65, 80, 50]
+// where a card sits relative to the active one: -1 left, 0 center, 1 right
+function offsetOf(i, active, n) {
+  let offset = i - active
+  if (offset > n / 2) offset -= n
+  if (offset < -n / 2) offset += n
+  return offset
+}
+
+function Carousel({ active, onSelect }) {
+  const n = projects.length
   return (
-    <figure className="project-preview">
-      <div className="sketch" aria-hidden="true">
-        <div className="sketch-top">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="sketch-cards">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="sketch-chart">
-          {bars.map((h, i) => (
-            <b key={i} style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      </div>
-      <figcaption>Screenshots with sample data coming Dec 27</figcaption>
-    </figure>
+    <div className="carousel">
+      {projects.map((p, i) => {
+        const offset = offsetOf(i, active, n)
+        const center = offset === 0
+        const hidden = Math.abs(offset) > 1
+        return (
+          <button
+            key={p.name}
+            type="button"
+            className={center ? 'pcard center' : 'pcard'}
+            style={{
+              transform: `translateX(${offset * 72}%) scale(${center ? 1 : 0.82})`,
+              opacity: hidden ? 0 : center ? 1 : 0.4,
+              zIndex: center ? 2 : 1
+            }}
+            tabIndex={hidden ? -1 : 0}
+            aria-hidden={hidden}
+            aria-label={center ? p.name : `Show ${p.name}`}
+            onClick={() => onSelect(i)}
+          >
+            <img
+              src={p.image}
+              alt=""
+              width="1200"
+              height="591"
+              loading="lazy"
+            />
+            <span className="pcard-body">
+              <span className="pcard-name">{p.name}</span>
+              <span className="pcard-sub">{p.subtitle}</span>
+            </span>
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
-function FeaturedProject({ project }) {
+function ProjectDetails({ project }) {
   return (
-    <article className="project-featured">
-      {project.image ? (
-        <img
-          className="project-shot"
-          src={project.image}
-          alt={`Screenshot of ${project.name}`}
-          width="1200"
-          height="591"
-          loading="lazy"
-        />
-      ) : (
-        <PreviewSketch />
-      )}
-      <div className="project-body">
-        <ul className="project-badges">
-          {project.badges.map((b) => (
-            <li key={b}>{b}</li>
-          ))}
-          {!project.links.code && <li className="muted">Private repo</li>}
-        </ul>
-        <h3 className="project-name">{project.name}</h3>
-        <p className="project-subtitle">{project.subtitle}</p>
-        <p className="project-desc">{project.description}</p>
+    <article className="project-details">
+      <ul className="project-badges">
+        {project.badges.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+        {!project.links.code && <li className="muted">Private repo</li>}
+      </ul>
+      <h3 className="project-name">{project.name}</h3>
+      <p className="project-subtitle">{project.subtitle}</p>
+      <p className="project-desc">{project.description}</p>
+      {project.stats.length > 0 && (
         <dl className="project-stats">
           {project.stats.map((s) => (
             <div key={s.label}>
@@ -65,15 +75,17 @@ function FeaturedProject({ project }) {
             </div>
           ))}
         </dl>
-        <div className="project-lists">
-          <div>
-            <h4>Features</h4>
-            <ul className="project-list">
-              {project.features.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-          </div>
+      )}
+      <div className="project-lists">
+        <div>
+          <h4>Features</h4>
+          <ul className="project-list">
+            {project.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
+        {project.myPart.length > 0 && (
           <div>
             <h4>My part</h4>
             <ul className="project-list mine">
@@ -82,44 +94,46 @@ function FeaturedProject({ project }) {
               ))}
             </ul>
           </div>
-        </div>
-        <ul className="project-tech" aria-label="Built with">
-          {project.tech.map((t) => (
-            <li key={t.name}>
-              {t.icon && (
-                <img
-                  src={iconUrl(t.icon)}
-                  alt=""
-                  width="16"
-                  height="16"
-                  loading="lazy"
-                />
-              )}
-              {t.name}
-            </li>
-          ))}
-        </ul>
-        {!project.links.live && (
-          <div className="project-actions">
-            <a href="#contact" className="btn btn-primary">
-              Ask for a demo
-            </a>
-            <p className="project-note">
-              The live system holds real student records, so it isn't public.
-              I'm happy to walk you through it.
-            </p>
-          </div>
         )}
       </div>
+      <ul className="project-tech" aria-label="Built with">
+        {project.tech.map((t) => (
+          <li key={t.name}>
+            {t.icon && (
+              <img
+                src={iconUrl(t.icon)}
+                alt=""
+                width="16"
+                height="16"
+                loading="lazy"
+              />
+            )}
+            {t.name}
+          </li>
+        ))}
+      </ul>
+      {/* private projects with no public links: offer a walkthrough */}
+      {!project.links.live && !project.links.code && (
+        <div className="project-actions">
+          <a href="#contact" className="btn btn-primary">
+            Ask for a demo
+          </a>
+          <p className="project-note">
+            The live system holds real student records, so it isn't public.
+            I'm happy to walk you through it.
+          </p>
+        </div>
+      )}
     </article>
   )
 }
 
 export default function Projects() {
-  const [featured] = projects
+  const [active, setActive] = useState(0)
   return (
     <Section id="projects" label="Projects" title="Things I've built">
-      <FeaturedProject project={featured} />
+      <Carousel active={active} onSelect={setActive} />
+      <ProjectDetails project={projects[active]} />
       <div className="project-more">
         <p>
           <strong>More projects on the way.</strong> Smaller builds and
